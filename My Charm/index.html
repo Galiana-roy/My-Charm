@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Our Special Moments 💕</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #f4bcd9;
+      color: #333;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2em;
+      margin-bottom: 10px;
+      color: #d46a6a;
+    }
+    p {
+      margin-bottom: 20px;
+      font-size: 1.1em;
+      color: #555;
+    }
+    #photo {
+      margin-top: 20px;
+      width: 350px;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: transform 0.4s ease;
+    }
+    #message {
+      font-size: 1.2em;
+      margin-top: 15px;
+      color: #c45c5c;
+      font-weight: bold;
+      max-width: 500px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 24px;
+      font-size: 1em;
+      border: none;
+      border-radius: 10px;
+      background: #ff9999;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #ff6666;
+    }
+  </style>
+</head>
+<body>
+  <h1>💖 Our Memories 💖</h1>
+  <p>Click the button to see a sweet/funny moment!</p>
+
+  <img id="photo" src="" alt="Our Photo" style="display:none;">
+  <div id="message"></div>
+  <button id="showBtn">Show Me!</button>
+
+  <script>
+    const data = [
+      { pic: "pic1.jpg", msg: "When you adjusted my hair so sweetly 🥰", rotate: "-3deg" },
+      { pic: "pic2.jpg", msg: "That close face-to-face look… so romantic 💕", rotate: "2deg" },
+      { pic: "pic3.jpg", msg: "Even our Roblox characters fall in love 😆", rotate: "-2deg" },
+      { pic: "pic4.jpg", msg: "Your selfie + my cool pose = funniest duo 😂", rotate: "3deg" },
+      { pic: "pic5.jpg", msg: "When I laid on your shoulder and you looked at me 💖", rotate: "-4deg" },
+      { pic: "pic6.jpg", msg: "That funny selfie where you looked down at the camera 😜", rotate: "2deg" },
+      { pic: "pic7.jpg", msg: "Me reading, you watching me like ‘whatcha doin?’ 😍", rotate: "-3deg" }
+    ];
+
+    document.getElementById("showBtn").addEventListener("click", function () {
+      const randomIndex = Math.floor(Math.random() * data.length);
+      const chosen = data[randomIndex];
+      const photo = document.getElementById("photo");
+
+      photo.src = chosen.pic;
+      photo.style.display = "block";
+      photo.style.transform = `rotate(${chosen.rotate})`;
+
+      document.getElementById("message").innerText = chosen.msg;
+    });
+  </script>
+</body>
+</html>
